@@ -1,0 +1,48 @@
+﻿
+@model IEnumerable<FitnessCenterManagement.Models.MembershipPlan>
+
+@{
+    ViewData["Title"] = "Membership Plans";
+}
+
+<div class="container mt-4">
+    <h2>Membership Plans Management</h2>
+    <p>Manage fitness center membership plans</p>
+
+    <div class="card mt-3 p-3">
+        <h4>Membership Plan List</h4>
+
+        <table class="table table-bordered mt-3">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Plan Type</th>
+                    <th>Monthly Fee</th>
+                    <th>Maximum Classes</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var plan in Model)
+                {
+                    <tr>
+                        <td>@plan.Id</td>
+                        <td>@plan.PlanType</td>
+                        <td>@plan.MonthlyFee.ToString("N0") VND</td>
+                        <td>
+                            @(plan.HasUnlimitedClasses()
+                                ? "Unlimited"
+                                : plan.MaxClasses.ToString())
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <a asp-controller="Home"
+       asp-action="Index"
+       class="btn btn-secondary mt-3">
+        Back to Dashboard
+    </a>
+</div>

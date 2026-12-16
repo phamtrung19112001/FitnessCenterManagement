@@ -1,0 +1,73 @@
+﻿
+@model IEnumerable<FitnessCenterManagement.Models.Payment>
+
+@{
+    ViewData["Title"] = "Payments Management";
+}
+
+<div class="container mt-4">
+    <h2>Payments Management</h2>
+    <p>Manage member payments</p>
+
+    <a asp-action="Create" class="btn btn-primary mb-3">
+        + Create New Payment
+    </a>
+
+    <div class="card p-3">
+        <h4>Payment List</h4>
+
+        @if (!Model.Any())
+        {
+            <p class="text-muted text-center mt-3">
+                No payments found.
+            </p>
+        }
+        else
+        {
+            <table class="table table-bordered table-striped">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Member</th>
+                        <th>Amount</th>
+                        <th>Payment Date</th>
+                        <th>Transaction Code</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var payment in Model)
+                    {
+                        <tr>
+                            <td>@payment.Id</td>
+                            <td>@payment.Member.FullName</td>
+                            <td>@payment.Amount.ToString("N0") VND</td>
+                            <td>@payment.PaymentDate.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td>@payment.TransactionCode</td>
+                            <td>@payment.Status</td>
+                            <td>
+                                @if (payment.Status == FitnessCenterManagement.Models.PaymentStatus.Pending)
+                                {
+                                    <form asp-action="Complete" method="post">
+                                        <input type="hidden" name="id"
+                                               value="@payment.Id" />
+                                        <button type="submit"
+                                                class="btn btn-success btn-sm">
+                                            Complete
+                                        </button>
+                                    </form>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+
+    <a asp-controller="Home" asp-action="Index"
+       class="btn btn-secondary mt-3">
+        Back to Dashboard
+    </a>
+</div>

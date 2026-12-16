@@ -1,0 +1,66 @@
+﻿
+@{
+    ViewData["Title"] = "Create Payment";
+}
+
+<div class="container mt-4">
+    <h2>Create New Payment</h2>
+    <p>Record a payment for a member</p>
+
+    <div class="card p-4">
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="alert alert-danger">
+                @ViewBag.Error
+            </div>
+        }
+
+        <form asp-action="Create" method="post">
+
+            <div class="mb-3">
+                <label class="form-label">Select Member</label>
+
+                <select name="memberId" class="form-select" required>
+                    <option value="">-- Select Member --</option>
+
+                    @foreach (var member in ViewBag.Members)
+                    {
+                        <option value="@member.Id">
+                            @member.FullName
+                        </option>
+                    }
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Payment Amount (VND)</label>
+
+                <input type="number"
+                       name="amount"
+                       class="form-control"
+                       min="1"
+                       step="1000"
+                       required />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Transaction Code</label>
+
+                <input type="text"
+                       name="transactionCode"
+                       class="form-control"
+                       required />
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Create Payment
+            </button>
+
+            <a asp-action="Index" class="btn btn-secondary">
+                Cancel
+            </a>
+
+        </form>
+    </div>
+</div>

@@ -1,0 +1,87 @@
+﻿
+@model List<FitnessCenterManagement.Models.Booking>
+
+@{
+    ViewData["Title"] = "Bookings Management";
+}
+
+<div class="container mt-4">
+    <h2>Bookings Management</h2>
+    <p>Manage fitness class bookings</p>
+
+    <a asp-action="Create" class="btn btn-primary mb-3">
+        + Create New Booking
+    </a>
+
+    <div class="card p-3">
+        <h4>Booking List</h4>
+
+        @if (Model == null || !Model.Any())
+        {
+            <p class="text-center text-muted mt-4">
+                No bookings found.
+            </p>
+        }
+        else
+        {
+            <table class="table table-bordered table-striped">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Member</th>
+                        <th>Fitness Class</th>
+                        <th>Start Time</th>
+                        <th>End Time</th>
+                        <th>Booking Date</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var booking in Model)
+                    {
+                        <tr>
+                            <td>@booking.Id</td>
+                            <td>@booking.Member.FullName</td>
+                            <td>@booking.FitnessClass.ClassName</td>
+                            <td>@booking.FitnessClass.StartTime.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td>@booking.FitnessClass.EndTime.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td>@booking.BookingDate.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td>
+                                @if (booking.IsCancelled)
+                                {
+                                    <span class="badge bg-danger">Cancelled</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-success">Active</span>
+                                }
+                            </td>
+                            <td>
+                                @if (!booking.IsCancelled)
+                                {
+                                    <form asp-action="Cancel"
+                                          asp-route-id="@booking.Id"
+                                          method="post"
+                                          onsubmit="return confirm('Cancel this booking?');">
+                                        <button type="submit"
+                                                class="btn btn-sm btn-danger">
+                                            Cancel
+                                        </button>
+                                    </form>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+
+    <a asp-controller="Home"
+       asp-action="Index"
+       class="btn btn-secondary mt-3">
+        Back to Dashboard
+    </a>
+</div>

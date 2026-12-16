@@ -1,0 +1,61 @@
+﻿
+@{
+    ViewData["Title"] = "Create Booking";
+}
+
+<div class="container mt-4">
+    <h2>Create New Booking</h2>
+    <p>Book a fitness class for a member</p>
+
+    <div class="card p-4">
+        @if (ViewBag.Error != null)
+        {
+            <div class="alert alert-danger">
+                @ViewBag.Error
+            </div>
+        }
+
+        <form asp-action="Create" method="post">
+
+            <div class="mb-3">
+                <label class="form-label">Select Member</label>
+
+                <select name="memberId" class="form-select" required>
+                    <option value="">-- Select Member --</option>
+
+                    @foreach (var member in ViewBag.Members)
+                    {
+                        <option value="@member.Id">
+                            @member.FullName - @member.MembershipPlan.PlanType
+                        </option>
+                    }
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Select Fitness Class</label>
+
+                <select name="fitnessClassId" class="form-select" required>
+                    <option value="">-- Select Fitness Class --</option>
+
+                    @foreach (var fitnessClass in ViewBag.FitnessClasses)
+                    {
+                        <option value="@fitnessClass.Id">
+                            @fitnessClass.ClassName
+                            - @fitnessClass.StartTime.ToString("dd/MM/yyyy HH:mm")
+                            - @fitnessClass.BookedCount/@fitnessClass.Capacity
+                        </option>
+                    }
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Create Booking
+            </button>
+
+            <a asp-action="Index" class="btn btn-secondary">
+                Cancel
+            </a>
+        </form>
+    </div>
+</div>
